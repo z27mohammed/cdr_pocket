@@ -5,7 +5,7 @@ lua54 'yes'
 name 'cdr_pocket'
 author 'Cedar Scripts'
 description 'Skyline Crew as a phone app: a stacking game for LB Phone and sd-phone. Scores checked by the server, leaderboards, shared with cdr_skyline. Qbox / QBCore / ESX / standalone. EN / IT / AR (RTL) / DE / FR / ES / PT-BR / TR / PL / NL. Support: discord.gg/N7MJxzhPAS'
-version '1.0.0'
+version '1.0.1'
 license 'MIT'
 
 dependencies {

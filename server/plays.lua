@@ -126,19 +126,44 @@ local PERIODS = { day = true, week = true, all = true }
 function Boards.Clear() boardCache = {} end
 AddEventHandler('cdr_skyline:server:runVerified', Boards.Clear)      -- a run at a cabinet, for the shared list
 
---- The best run of each player. @return { identifier, name, score, at, id }[]
-function Boards.Top(period)
-    local hit = boardCache[period]
-    if hit and GetGameTimer() - hit.at < 30000 then return hit.rows end
-    local cache, rows = boardCache, nil
+local function read(period)
     if period == 'all' then
-        rows = DB.Query('SELECT identifier, name, score, at, score_id AS id FROM {best} ORDER BY score DESC, at ASC LIMIT 25')
+        return DB.Query('SELECT identifier, name, score, at, score_id AS id FROM {best} ORDER BY score DESC, at ASC LIMIT 25')
     else
         local since = DB.Since(period)
-        rows = DB.Query('SELECT s.identifier, MAX(s.name) AS name, s.score, MIN(s.at) AS at, MIN(s.id) AS id FROM {scores} s JOIN (SELECT identifier, MAX(score) AS top FROM {scores} WHERE at >= ? AND score > 0 GROUP BY identifier) b ON b.identifier = s.identifier AND b.top = s.score WHERE s.at >= ? GROUP BY s.identifier, s.score ORDER BY s.score DESC, at ASC LIMIT 25', { since, since })
+        return DB.Query('SELECT s.identifier, MAX(s.name) AS name, s.score, MIN(s.at) AS at, MIN(s.id) AS id FROM {scores} s JOIN (SELECT identifier, MAX(score) AS top FROM {scores} WHERE at >= ? AND score > 0 GROUP BY identifier) b ON b.identifier = s.identifier AND b.top = s.score WHERE s.at >= ? GROUP BY s.identifier, s.score ORDER BY s.score DESC, at ASC LIMIT 25', { since, since })
     end
-    cache[period] = { at = GetGameTimer(), rows = rows }              -- into the cache of the question: cleared meanwhile = not kept
-    return rows
+end
+
+local asking = {}                    -- period -> the question the database has not answered yet
+
+--- One question per period at a time, whoever comes meanwhile waits for the same answer. After 30 seconds without an answer
+--- it counts as failed, so a lost one cannot hold up the list for ever.
+local function ask(period)
+    local q = { cache = boardCache, answer = promise.new() }
+    asking[period] = q
+    local function done(ok, rows)
+        if asking[period] ~= q then return end
+        asking[period] = nil
+        if not ok then return q.answer:reject(rows) end
+        q.cache[period] = { at = GetGameTimer(), rows = rows }        -- into the cache of the question: cleared meanwhile = not kept
+        q.answer:resolve(rows)
+    end
+    CreateThread(function() done(pcall(read, period)) end)
+    SetTimeout(30000, function() done(false, 'the database did not answer') end)
+    return q
+end
+
+--- The best run of each player. @return { identifier, name, score, at, id }[]
+function Boards.Top(period)
+    local q = asking[period]
+    if q and q.cache ~= boardCache then            -- a run was saved after this question: its answer is too old for whoever asks now
+        pcall(Citizen.Await, q.answer)
+        q = asking[period]
+    end
+    local hit = boardCache[period]
+    if not q and hit and GetGameTimer() - hit.at < 30000 then return hit.rows end
+    return Citizen.Await((q or ask(period)).answer)
 end
 
 function Boards.Request(src, period)

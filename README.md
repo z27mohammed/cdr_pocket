@@ -8,7 +8,7 @@ Skyline Crew as an app on the player's phone. A crane swings a floor over the to
 
 ![A run: the crane drops one floor after the other](.github/media/clip.gif)
 
-> **v1.0.0, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
+> **v1.0.1, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
 
 **[▶ Play it in your browser](https://z27mohammed.github.io/cedar-demos/pocket/)**
 
