@@ -124,7 +124,7 @@ License: MIT. The fonts Lalezar, Jost and Tajawal are under the SIL Open Font Li
 ## More from Cedar Scripts
 **The same game on arcade cabinets, free:** [cdr_skyline](https://github.com/z27mohammed/cdr_skyline). Phones and cabinets share one leaderboard. **[Play it in your browser](https://z27mohammed.github.io/cedar-demos/skyline/)**
 
-It is also one of the eight games of [Cedar Arcade](https://cedar-scripts.tebex.store/package/7930388), our paid arcade (€24.99 plus VAT) with tickets, prizes and tournaments. **[Play 2 more of its games in your browser](https://z27mohammed.github.io/cedar-demos/arcade/)** · [Docs](https://github.com/z27mohammed/cdr_arcade-docs)
+It is also one of the eight games of [Cedar Arcade](https://cedar-scripts.tebex.store/package/7930388), our paid arcade (€24.99 plus VAT) with tickets, prizes and tournaments. **[Play 2 more of its games in your browser](https://z27mohammed.github.io/cedar-demos/arcade/)** · [Docs](https://github.com/z27mohammed/cdr_arcade-docs) · [Film](https://youtu.be/5OnKwcf_hT8)
 
 - **Free:** [cdr_chess](https://github.com/z27mohammed/cdr_chess), chess at a table, others can watch live. **[Play it in your browser](https://z27mohammed.github.io/cedar-demos/chess/)**
 - **Free:** [cdr_boombox](https://github.com/z27mohammed/cdr_boombox), a boombox everybody nearby hears, with its own music. **[Hear it in your browser](https://z27mohammed.github.io/cedar-demos/boombox/)**
